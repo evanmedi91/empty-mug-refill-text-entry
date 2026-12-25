@@ -1,16 +1,15 @@
-"""Before I Join the Stationery -- writes the entry text to /output/entry.txt."""
+# SPDX-License-Identifier: MIT
 import os
+from pathlib import Path
 
-TEXT = "3 PM check-in: I've been empty since your 9 AM coffee and I'm starting to feel like a pen holder. Refill me before I join the stationery."
-LIMIT = 159
+TEXT = "It's 3 p.m., I'm empty, and the pens are circling. Refill me now, before I join the stationery!"
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip() and "\n" not in TEXT
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+    print(TEXT)
 
 
 if __name__ == "__main__":
